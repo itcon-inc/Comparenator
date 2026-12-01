@@ -31,7 +31,18 @@ class BrowserCapture {
         throw new \RuntimeException('Unable to resolve temporary screenshot storage.');
       }
       $node = $this->configFactory->get('comparenator.settings')->get('node_binary') ?: 'node';
-      $process = new Process([$node, dirname(__DIR__, 2) . '/scripts/capture.mjs']);
+      $config = $this->configFactory->get('comparenator.settings');
+      $browsers_path = $config->get('playwright_browsers_path');
+
+      $env = [
+        // Chromium needs a writable home; www-data's may not be.
+        'HOME' => $this->fileSystem->getTempDirectory(),
+      ];
+      if ($browsers_path) {
+        $env['PLAYWRIGHT_BROWSERS_PATH'] = $browsers_path;
+      }
+
+      $process = new Process([$node, dirname(__DIR__, 2) . '/scripts/capture.mjs'], null, $env);
       $process->setTimeout(90);
       $process->setInput(json_encode([
         'url' => $url,

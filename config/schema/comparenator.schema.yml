@@ -20,3 +20,6 @@ comparenator.settings:
       sequence:
         type: string
         label: 'Viewport dimensions'
+    playwright_browsers_path:
+      type: string
+      label: 'Playwright browsers path'

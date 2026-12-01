@@ -82,6 +82,14 @@ class SettingsForm extends ConfigFormBase {
       ];
     }
 
+    $form['playwright_browsers_path'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Path to Playwright Browsers'),
+      '#description' => $this->t('If the Playwright browsers are not installed in the default location, enter the path here'),
+      '#default_value' => $config->get('playwright_browsers_path') ?: '',
+      '#required' => FALSE,
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -113,6 +121,7 @@ class SettingsForm extends ConfigFormBase {
       ->set('node_binary', $form_state->getValue('node_binary'))
       ->set('retention_days', $form_state->getValue('retention_days'))
       ->set('screen_sizes', $form_state->getValue('screen_sizes'))
+      ->set('playwright_browsers_path', $form_state->getValue('playwright_browsers_path'))
       ->save();
 
     parent::submitForm($form, $form_state);
